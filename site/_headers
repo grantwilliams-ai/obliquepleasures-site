@@ -9,3 +9,6 @@ https://:version.obliquepleasures-site.pages.dev/*
 
 /*
   X-Content-Type-Options: nosniff
+
+/the-little-theatre.html
+  X-Robots-Tag: noindex
