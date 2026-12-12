@@ -12,7 +12,7 @@
     length: "4:27",
     initialLightPosition: 0,
     initialFigurePosition: .12,
-    description: "A changing paper skyline of seven enormous Piranesi monuments overlaps in three depth layers behind one clear horizon. The monuments rise from the ground and fold back below it as the sun makes a seamless circuit, black against the lemon sky at dawn and ink on cream in direct light. Two small but legible groups of Piranesi's people cross the paving in opposite directions with the figure control, passing one another among the ruins.",
+    description: "A changing paper skyline of seven enormous Piranesi monuments overlaps in three depth layers behind one clear horizon. The monuments rise from the ground and fold back below it as the sun makes a seamless circuit, black against the lemon sky at dawn and ink on cream in direct light. In the foreground a medieval Wheel of Fortune turns with the figure control. As it turns, four marble and bronze statues take their turns: Apollo Belvedere, Augustus of Prima Porta, the head of Athena and the head of Constantine. One tips over and sinks while the next rises.",
     credits: [
       "Etching: Giovanni Battista Piranesi, The Pyramid of Gaius Cestius, ca. 1756, The Metropolitan Museum of Art, 37.17.7, public domain.",
       "Etching: Giovanni Battista Piranesi, The Arch of Septimius Severus, ca. 1759, The Metropolitan Museum of Art, 37.45.3(63), public domain.",
