@@ -510,10 +510,13 @@
       .stage-and-rope { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .5rem; }
       .rope-column { display: none; }
       .curtain-button { display: block; }
-      .stage { aspect-ratio: 3 / 2; border-width: 5px; }
+      .stage { aspect-ratio: 7 / 5; border-width: 5px; }
+      .valance { height: 1.1rem; }
       .actor { width: 40%; }
-      .controls { grid-template-columns: 1fr; gap: .75rem; padding: .75rem 1.75rem; }
-      input[type="range"] { touch-action: pan-y; }
+      .controls { grid-template-columns: 1fr; gap: .35rem; padding: .5rem 1.5rem .6rem; }
+      .control-group label { margin-bottom: 0; line-height: 1.25; }
+      input[type="range"] { height: 36px; touch-action: pan-y; }
+      .range-ends { margin-top: -.3rem; }
       .cue-bar { padding: .65rem .75rem; }
       .theatre { box-shadow: 5px 5px 0 var(--ink); }
       .acts li { grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: .25rem .5rem; padding: .75rem; }
@@ -1315,15 +1318,15 @@
       };
     })();
   </script>
-  <script src="scenes/act-1.js?v=bba0e440"></script>
-  <script src="scenes/act-2.js?v=bba0e440"></script>
-  <script src="scenes/act-3.js?v=bba0e440"></script>
-  <script src="scenes/act-4.js?v=bba0e440"></script>
-  <script src="scenes/act-5.js?v=bba0e440"></script>
-  <script src="scenes/act-6.js?v=bba0e440"></script>
-  <script src="scenes/act-7.js?v=bba0e440"></script>
-  <script src="scenes/act-8.js?v=bba0e440"></script>
-  <script src="scenes/act-9.js?v=bba0e440"></script>
+  <script src="scenes/act-1.js?v=80a8d70a"></script>
+  <script src="scenes/act-2.js?v=80a8d70a"></script>
+  <script src="scenes/act-3.js?v=80a8d70a"></script>
+  <script src="scenes/act-4.js?v=80a8d70a"></script>
+  <script src="scenes/act-5.js?v=80a8d70a"></script>
+  <script src="scenes/act-6.js?v=80a8d70a"></script>
+  <script src="scenes/act-7.js?v=80a8d70a"></script>
+  <script src="scenes/act-8.js?v=80a8d70a"></script>
+  <script src="scenes/act-9.js?v=80a8d70a"></script>
   <script>
     window.startTheatre();
     delete window.startTheatre;
