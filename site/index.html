@@ -499,13 +499,18 @@
       .stage-and-rope { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .5rem; }
       .rope-column { display: none; }
       .curtain-button { display: block; }
-      .stage { aspect-ratio: 4 / 5; border-width: 5px; }
+      .stage { aspect-ratio: 3 / 2; border-width: 5px; }
       .actor { width: 40%; }
-      .controls { grid-template-columns: 1fr; gap: .75rem; padding: .75rem; }
+      .controls { grid-template-columns: 1fr; gap: .75rem; padding: .75rem 1.75rem; }
+      input[type="range"] { touch-action: pan-y; }
       .cue-bar { padding: .65rem .75rem; }
       .theatre { box-shadow: 5px 5px 0 var(--ink); }
       .acts li { grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: .25rem .5rem; padding: .75rem; }
     }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .stage { width: auto; height: calc(100svh - 5rem); justify-self: center; max-width: 100%; aspect-ratio: 3 / 2; }
+    }
+    html, body { overscroll-behavior-x: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1296,15 +1301,15 @@
       };
     })();
   </script>
-  <script src="scenes/act-1.js?v=f8052af1"></script>
-  <script src="scenes/act-2.js?v=f8052af1"></script>
-  <script src="scenes/act-3.js?v=f8052af1"></script>
-  <script src="scenes/act-4.js?v=f8052af1"></script>
-  <script src="scenes/act-5.js?v=f8052af1"></script>
-  <script src="scenes/act-6.js?v=f8052af1"></script>
-  <script src="scenes/act-7.js?v=f8052af1"></script>
-  <script src="scenes/act-8.js?v=f8052af1"></script>
-  <script src="scenes/act-9.js?v=f8052af1"></script>
+  <script src="scenes/act-1.js?v=1c9abadb"></script>
+  <script src="scenes/act-2.js?v=1c9abadb"></script>
+  <script src="scenes/act-3.js?v=1c9abadb"></script>
+  <script src="scenes/act-4.js?v=1c9abadb"></script>
+  <script src="scenes/act-5.js?v=1c9abadb"></script>
+  <script src="scenes/act-6.js?v=1c9abadb"></script>
+  <script src="scenes/act-7.js?v=1c9abadb"></script>
+  <script src="scenes/act-8.js?v=1c9abadb"></script>
+  <script src="scenes/act-9.js?v=1c9abadb"></script>
   <script>
     window.startTheatre();
     delete window.startTheatre;
