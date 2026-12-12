@@ -358,6 +358,19 @@
       touch-action: none;
     }
     .rope-handle:active { cursor: grabbing; }
+    .curtain-button {
+      display: none;
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 0;
+      border-bottom: 3px solid var(--ink);
+      background: var(--lemon);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .curtain-button:disabled { cursor: default; opacity: .6; }
     .rope-action {
       margin: .5rem 0 0;
       font-size: 1rem;
@@ -483,7 +496,9 @@
       border: 0;
     }
     @media (max-width: 600px) {
-      .stage-and-rope { grid-template-columns: minmax(0, 1fr) 3.5rem; gap: .5rem; padding: .5rem; }
+      .stage-and-rope { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .5rem; }
+      .rope-column { display: none; }
+      .curtain-button { display: block; }
       .stage { aspect-ratio: 4 / 5; border-width: 5px; }
       .actor { width: 40%; }
       .controls { grid-template-columns: 1fr; gap: .75rem; padding: .75rem; }
@@ -522,6 +537,7 @@
           <p class="act-name" id="scene-heading">ACT IV · THE MAGIC HOUR · 4:46</p>
           <p id="curtain-state" role="status" aria-live="polite">Curtain is down.</p>
         </div>
+        <button class="curtain-button" id="curtain-button" type="button" aria-expanded="false">Raise the curtain</button>
         <div class="stage-and-rope">
           <div class="stage" id="stage">
             <div class="scene-content" id="scene-content" inert aria-hidden="true">
@@ -599,7 +615,7 @@
     </main>
 
     <footer class="credits">
-      <p>Art direction by <a href="https://grantwilliams.ai/" style="color:inherit;text-decoration:underline">Grant Williams</a>.</p>
+      <p>Art direction by <a href="https://grantwilliams.ai/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Grant Williams<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <ul class="picture-credits" id="scene-credits"></ul>
       <p>Made with heavy AI assistance.</p>
     </footer>
@@ -626,6 +642,7 @@
       const ropeTrack = document.getElementById("rope-track");
       const ropeHandle = document.getElementById("rope-handle");
       const ropeAction = document.getElementById("rope-action");
+      const curtainButton = document.getElementById("curtain-button");
       const lamp = document.getElementById("lamp");
       const lightControl = document.getElementById("light-control");
       const lightLabel = document.getElementById("light-label");
@@ -780,6 +797,8 @@
         ropeAction.textContent = open ? "Lower the curtain" : "Raise the curtain";
         ropeHandle.setAttribute("aria-label", open ? "Lower the curtain" : "Raise the curtain");
         ropeHandle.setAttribute("aria-expanded", String(open));
+        curtainButton.textContent = open ? "Lower the curtain" : "Raise the curtain";
+        curtainButton.setAttribute("aria-expanded", String(open));
       }
 
       function animateCurtain(target, onComplete = () => {}) {
@@ -842,6 +861,10 @@
           suppressRopeClick = false;
           return;
         }
+        animateCurtain(curtainPosition > .5 ? 0 : 1);
+      });
+      curtainButton.addEventListener("click", () => {
+        if (switchingAct) return;
         animateCurtain(curtainPosition > .5 ? 0 : 1);
       });
       ropeHandle.addEventListener("keydown", event => {
@@ -1222,6 +1245,7 @@
         if (scene === currentScene) return;
         switchingAct = true;
         ropeHandle.disabled = true;
+        curtainButton.disabled = true;
         refreshProgramme();
         const finishChange = () => {
           mountAct(act);
@@ -1229,6 +1253,7 @@
           settleCurtain();
           switchingAct = false;
           ropeHandle.disabled = false;
+          curtainButton.disabled = false;
           refreshProgramme();
         };
         if (curtainPosition === 0) {
@@ -1271,15 +1296,15 @@
       };
     })();
   </script>
-  <script src="scenes/act-1.js?v=a76f363a"></script>
-  <script src="scenes/act-2.js?v=a76f363a"></script>
-  <script src="scenes/act-3.js?v=a76f363a"></script>
-  <script src="scenes/act-4.js?v=a76f363a"></script>
-  <script src="scenes/act-5.js?v=a76f363a"></script>
-  <script src="scenes/act-6.js?v=a76f363a"></script>
-  <script src="scenes/act-7.js?v=a76f363a"></script>
-  <script src="scenes/act-8.js?v=a76f363a"></script>
-  <script src="scenes/act-9.js?v=a76f363a"></script>
+  <script src="scenes/act-1.js?v=f8052af1"></script>
+  <script src="scenes/act-2.js?v=f8052af1"></script>
+  <script src="scenes/act-3.js?v=f8052af1"></script>
+  <script src="scenes/act-4.js?v=f8052af1"></script>
+  <script src="scenes/act-5.js?v=f8052af1"></script>
+  <script src="scenes/act-6.js?v=f8052af1"></script>
+  <script src="scenes/act-7.js?v=f8052af1"></script>
+  <script src="scenes/act-8.js?v=f8052af1"></script>
+  <script src="scenes/act-9.js?v=f8052af1"></script>
   <script>
     window.startTheatre();
     delete window.startTheatre;
