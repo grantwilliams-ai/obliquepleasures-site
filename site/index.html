@@ -107,6 +107,13 @@
       text-decoration: none;
       cursor: pointer;
     }
+    .icon { width: .9em; height: .9em; vertical-align: -.1em; }
+    .listen-link { margin: 1rem 0 0; }
+    .listen-link a { color: var(--ink); font-weight: 700; text-underline-offset: .2em; }
+    .act-nav { display: flex; justify-content: space-between; gap: .75rem; padding: .6rem .75rem; border-top: 3px solid var(--ink); background: var(--paper); }
+    .act-nav button { flex: 1 1 0; min-height: 44px; padding: .5rem .75rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+    .act-nav button:hover:not(:disabled) { background: var(--ink); color: var(--lemon); }
+    .act-nav button:disabled { opacity: .4; cursor: default; }
     .album-link:hover, .player-button:hover { background: var(--paper); color: var(--ink); }
     .theatre {
       border: 3px solid var(--ink);
@@ -556,7 +563,8 @@
       <p class="subtitle">A toy theatre in nine acts</p>
       <p class="album-credit"><span>inspired by the album <cite><strong>The Final Act</strong></cite></span><span>by <strong>OP-ART</strong></span></p>
       <p class="unofficial">Not connected to OP-ART or Cititrax.</p>
-      <a class="album-link" href="https://op-art.bandcamp.com/album/the-final-act" target="_blank" rel="noopener noreferrer">Buy the album on Bandcamp <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="album-link" href="https://op-art.bandcamp.com/album/the-final-act" target="_blank" rel="noopener noreferrer">Buy the album on Bandcamp <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      <p class="listen-link"><a href="#player-section" id="listen-link">Listen to the album while you explore <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a></p>
     </header>
 
     <main>
@@ -614,6 +622,10 @@
             <input id="figure-control" type="range" min="0" max="11" step="1" value="2" aria-valuetext="Frame 3 of 12; left of stage" disabled>
             <div class="range-ends" aria-hidden="true"><span>Stage left</span><span>Stage right</span></div>
           </div>
+        </div>
+        <div class="act-nav">
+          <button type="button" id="prev-act"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg> Previous act</button>
+          <button type="button" id="next-act">Next act <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
         </div>
         <p class="scene-note" id="scene-note" hidden></p>
         <p class="scene-extra-link" id="scene-extra-link" hidden></p>
@@ -773,6 +785,18 @@
         }));
       }
 
+      const prevAct = document.getElementById("prev-act");
+      const nextAct = document.getElementById("next-act");
+      prevAct.addEventListener("click", () => chooseAct(currentAct - 1, true));
+      nextAct.addEventListener("click", () => chooseAct(currentAct + 1, true));
+      document.getElementById("listen-link").addEventListener("click", event => {
+        event.preventDefault();
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("player-section").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        const target = document.getElementById("player-button");
+        if (target && !target.hidden) target.focus({ preventScroll: true });
+      });
+
       function refreshProgramme() {
         actsList.querySelectorAll("li[data-act]").forEach(item => {
           const act = Number(item.dataset.act);
@@ -800,6 +824,8 @@
             item.querySelector(".duration").textContent = scene.length;
           }
         });
+        prevAct.disabled = switchingAct || currentAct <= 1 || !scenes.has(currentAct - 1);
+        nextAct.disabled = switchingAct || currentAct >= 9 || !scenes.has(currentAct + 1);
       }
 
       function registerScene(scene) {
@@ -1344,15 +1370,15 @@
       };
     })();
   </script>
-  <script src="scenes/act-1.js?v=c83e91e5"></script>
-  <script src="scenes/act-2.js?v=c83e91e5"></script>
-  <script src="scenes/act-3.js?v=c83e91e5"></script>
-  <script src="scenes/act-4.js?v=c83e91e5"></script>
-  <script src="scenes/act-5.js?v=c83e91e5"></script>
-  <script src="scenes/act-6.js?v=c83e91e5"></script>
-  <script src="scenes/act-7.js?v=c83e91e5"></script>
-  <script src="scenes/act-8.js?v=c83e91e5"></script>
-  <script src="scenes/act-9.js?v=c83e91e5"></script>
+  <script src="scenes/act-1.js?v=bb50fef3"></script>
+  <script src="scenes/act-2.js?v=bb50fef3"></script>
+  <script src="scenes/act-3.js?v=bb50fef3"></script>
+  <script src="scenes/act-4.js?v=bb50fef3"></script>
+  <script src="scenes/act-5.js?v=bb50fef3"></script>
+  <script src="scenes/act-6.js?v=bb50fef3"></script>
+  <script src="scenes/act-7.js?v=bb50fef3"></script>
+  <script src="scenes/act-8.js?v=bb50fef3"></script>
+  <script src="scenes/act-9.js?v=bb50fef3"></script>
   <script>
     window.startTheatre();
     delete window.startTheatre;
