@@ -2463,6 +2463,7 @@ registerScene({
           const fall = index === statues.length - 1 ? 0 : smooth((u - (index + .6)) / .5);
           slot.style.transform = `translateY(${(1 - rise) * 105 + fall * 22}%) rotate(${def.side * fall * 80}deg)`;
           slot.style.opacity = String(1 - smooth((fall - .75) / .25));
+          slot.style.visibility = rise < .002 || fall > .998 ? "hidden" : "visible";
           sprite.setBlend(api.getLightAt(def.x, 70));
         });
         wheelSlot.style.transform = `rotate(${figure * 270}deg)`;
