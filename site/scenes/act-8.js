@@ -107,8 +107,8 @@
         real.setBlend(api.getLightAt(50, 60));
         real.setPosition({
           x: 50,
-          y: steppingOut ? 83 : 78,
-          width: narrow.matches ? (steppingOut ? 32 : 28) : (steppingOut ? 21 : 18),
+          y: narrow.matches ? (steppingOut ? 87 : 81) : (steppingOut ? 83 : 78),
+          width: narrow.matches ? (steppingOut ? 29 : 25) : (steppingOut ? 21 : 18),
           zIndex: steppingOut ? 5 : 2
         });
       }
