@@ -18,7 +18,12 @@
       "Etching: Giovanni Battista Piranesi, The Arch of Septimius Severus, ca. 1759, The Metropolitan Museum of Art, 37.45.3(63), public domain.",
       "Etching: Giovanni Battista Piranesi, The Colosseum, 1776, The Metropolitan Museum of Art, 59.570.426, public domain.",
       "Etching: Giovanni Battista Piranesi, The Arch of Titus, ca. 1760, The Metropolitan Museum of Art, 64.521.4, public domain.",
-      "Etching: Giovanni Battista Piranesi, The Theatre of Marcellus, ca. 1757, The Metropolitan Museum of Art, 37.45.3(51), public domain."
+      "Etching: Giovanni Battista Piranesi, The Theatre of Marcellus, ca. 1757, The Metropolitan Museum of Art, 37.45.3(51), public domain.",
+      "Photograph: Marie-Lan Nguyen (Jastrow), Apollo Belvedere, Vatican Museums, 2009. Wikimedia Commons, public domain.",
+      "Photograph: anonymous, Augustus of Prima Porta, ca. 1860–1900. Rijksmuseum, RP-F-F01143-CK, CC0.",
+      "Photograph: The Metropolitan Museum of Art, Marble head of Athena (the so-called Athena Medici), 2007.293, CC0.",
+      "Photograph: Wilfredo Rodriguez, Head of Constantine I, Musei Capitolini. Wikimedia Commons, CC0.",
+      "Wheel of Fortune, Carmina Burana manuscript, ca. 1220. Wikimedia Commons, public domain."
     ],
     mount(stage, api) {
       stage.innerHTML = `
@@ -79,20 +84,33 @@
         );
         return { definition, slot, black, ink };
       });
-      function makePeople(name, x, ground, width, zIndex) {
-        const dimensions = name === "people-forum" ? { width: 260, height: 142 } : { width: 260, height: 166 };
-        const placement = { x, y: ground, width, zIndex };
-        const cream = api.createImage(
-          { src: `assets/monuments/${name}-shape.webp`, ...dimensions },
-          placement
-        );
-        cream.photo.style.filter = "brightness(0) invert(1)";
-        const black = api.createImage({ src: `assets/monuments/${name}-shape.webp`, ...dimensions }, { ...placement, zIndex: zIndex + 1 });
-        const ink = api.createImage({ src: `assets/monuments/${name}-ink.webp`, ...dimensions }, { ...placement, zIndex: zIndex + 2 });
-        return { cream, black, ink };
+      const statueDefs = [
+        { name: "apollo-belvedere", label: "Apollo Belvedere", width: 549, height: 900, x: 18, w: 25, wNarrow: 30, side: -1 },
+        { name: "augustus-prima-porta", label: "Augustus of Prima Porta", width: 473, height: 900, x: 82, w: 22, wNarrow: 26, side: 1 },
+        { name: "athena-medici", label: "the head of Athena", width: 734, height: 800, x: 18, w: 25, wNarrow: 30, side: -1 },
+        { name: "constantine-head", label: "the head of Constantine", width: 558, height: 900, x: 82, w: 24, wNarrow: 28, side: 1 }
+      ];
+      function makeSlot(width, aspect, bottom, zIndex, origin) {
+        const slot = document.createElement("div");
+        slot.style.cssText = `position:absolute;bottom:${bottom}%;width:${width}%;aspect-ratio:${aspect};z-index:${zIndex};pointer-events:none;transform-origin:${origin};`;
+        stage.appendChild(slot);
+        return slot;
       }
-      const stillPeople = makePeople("people-forum", 86, 82, 17, 20);
-      const walkingPeople = makePeople("people-marcellus", 12, 93, 14, 23);
+      const wheelSlot = makeSlot(60, "1 / 1", -12, 8, "50% 50%");
+      const wheelImage = { src: "assets/statues/wheel-shape.webp", width: 900, height: 900 };
+      const wheelPlacement = { parent: wheelSlot, x: 0, y: 100, width: 100, anchorX: 0, anchorY: 1 };
+      const wheelCream = api.createImage(wheelImage, wheelPlacement);
+      wheelCream.photo.style.filter = "brightness(0) invert(1)";
+      const wheelBlack = api.createImage(wheelImage, wheelPlacement);
+      const wheelInk = api.createImage({ src: "assets/statues/wheel-ink.webp", width: 900, height: 900 }, wheelPlacement);
+      const statues = statueDefs.map((def, index) => {
+        const slot = makeSlot(def.w, `${def.width} / ${def.height}`, 5, 10 + index, def.side < 0 ? "0% 100%" : "100% 100%");
+        const sprite = api.createSprite(
+          { src: `assets/statues/${def.name}-grey.webp`, columns: 1, rows: 1, frames: 1, width: def.width, height: def.height },
+          { parent: slot, x: 0, y: 100, width: 100, anchorX: 0, anchorY: 1, blend: 0 }
+        );
+        return { def, slot, sprite };
+      });
       const narrow = window.matchMedia("(max-width: 600px)");
       const sun = stage.parentElement.querySelector(".act7-sun");
       const lamp = stage.parentElement.querySelector("#lamp");
@@ -111,19 +129,11 @@
           valueText: position => `Sun at ${Math.round(position * 360)} degrees of 360; monuments rise and fold`
         },
         figure: {
-          label: "Walk both groups through the ruins", min: 0, max: 100, step: 1,
-          ends: ["Groups apart", "Groups crossed"],
-          valueText: position => `Two groups of people at ${Math.round(position * 100)} percent of their crossing`
+          label: "Turn the wheel of fortune", min: 0, max: 100, step: 1,
+          ends: ["I will reign", "Without a kingdom"],
+          valueText: position => `Wheel turned ${Math.round(position * 270)} degrees; ${statueDefs[Math.round(position * 3)].label} stands`
         }
       });
-      function lightPeople(people, x) {
-        const light = api.getLightAt(x, 80);
-        people.black.setOpacity(1 - light);
-        people.ink.setOpacity(light);
-        people.black.setPosition({ x });
-        people.cream.setPosition({ x });
-        people.ink.setPosition({ x });
-      }
       function draw() {
         const position = api.getLightPosition();
         lamp.style.top = `${39 - Math.sin(position * Math.PI) * 29}%`;
@@ -137,16 +147,27 @@
           ink.setOpacity(light);
         });
         const figure = api.getFigurePosition();
-        lightPeople(stillPeople, 86 - figure * 66);
-        lightPeople(walkingPeople, 12 + figure * 76);
+        const u = figure * 3;
+        statues.forEach(({ def, slot, sprite }, index) => {
+          const rise = index === 0 ? 1 : smooth((u - (index - .6)) / .5);
+          const fall = index === statues.length - 1 ? 0 : smooth((u - (index + .6)) / .5);
+          slot.style.transform = `translateY(${(1 - rise) * 105 + fall * 22}%) rotate(${def.side * fall * 80}deg)`;
+          slot.style.opacity = String(1 - smooth((fall - .75) / .25));
+          sprite.setBlend(api.getLightAt(def.x, 70));
+        });
+        wheelSlot.style.transform = `rotate(${figure * 270}deg)`;
+        const wheelLight = api.getLightAt(50, 80);
+        wheelBlack.setOpacity(1 - wheelLight);
+        wheelInk.setOpacity(wheelLight);
       }
       function layout() {
-        stillPeople.cream.setPosition({ width: narrow.matches ? 20 : 17 });
-        stillPeople.black.setPosition({ width: narrow.matches ? 20 : 17 });
-        stillPeople.ink.setPosition({ width: narrow.matches ? 20 : 17 });
-        walkingPeople.cream.setPosition({ width: narrow.matches ? 17 : 14 });
-        walkingPeople.black.setPosition({ width: narrow.matches ? 17 : 14 });
-        walkingPeople.ink.setPosition({ width: narrow.matches ? 17 : 14 });
+        statues.forEach(({ def, slot }) => {
+          const width = narrow.matches ? def.wNarrow : def.w;
+          slot.style.width = `${width}%`;
+          slot.style.left = `${def.x - width / 2}%`;
+        });
+        wheelSlot.style.width = narrow.matches ? "78%" : "60%";
+        wheelSlot.style.left = narrow.matches ? "11%" : "20%";
         draw();
       }
       const stopLight = api.onLightChange(draw);
