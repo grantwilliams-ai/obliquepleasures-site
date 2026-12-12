@@ -724,7 +724,11 @@
               button = document.createElement("button");
               button.type = "button";
               button.className = "track-title act-button";
-              button.addEventListener("click", () => chooseAct(act, true));
+              button.addEventListener("click", () => {
+                chooseAct(act, true);
+                const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                document.querySelector(".theatre").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+              });
               item.querySelector(".track-title").replaceWith(button);
             }
             button.textContent = scene.title;
@@ -1267,15 +1271,15 @@
       };
     })();
   </script>
-  <script src="scenes/act-1.js?v=03244e5b"></script>
-  <script src="scenes/act-2.js?v=03244e5b"></script>
-  <script src="scenes/act-3.js?v=03244e5b"></script>
-  <script src="scenes/act-4.js?v=03244e5b"></script>
-  <script src="scenes/act-5.js?v=03244e5b"></script>
-  <script src="scenes/act-6.js?v=03244e5b"></script>
-  <script src="scenes/act-7.js?v=03244e5b"></script>
-  <script src="scenes/act-8.js?v=03244e5b"></script>
-  <script src="scenes/act-9.js?v=03244e5b"></script>
+  <script src="scenes/act-1.js?v=a76f363a"></script>
+  <script src="scenes/act-2.js?v=a76f363a"></script>
+  <script src="scenes/act-3.js?v=a76f363a"></script>
+  <script src="scenes/act-4.js?v=a76f363a"></script>
+  <script src="scenes/act-5.js?v=a76f363a"></script>
+  <script src="scenes/act-6.js?v=a76f363a"></script>
+  <script src="scenes/act-7.js?v=a76f363a"></script>
+  <script src="scenes/act-8.js?v=a76f363a"></script>
+  <script src="scenes/act-9.js?v=a76f363a"></script>
   <script>
     window.startTheatre();
     delete window.startTheatre;
