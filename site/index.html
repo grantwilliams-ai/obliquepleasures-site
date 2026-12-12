@@ -6,13 +6,13 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f4d91f">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src https://bandcamp.com https://*.bandcamp.com; base-uri 'none'; form-action 'none'">
-  <title>The Little Theatre of Oblique Pleasures</title>
-  <meta name="description" content="A toy theatre in nine acts for the album The Final Act by OP-ART. Raise the curtain, move the light, move the paper figures. An unofficial fan piece.">
+  <title>The Little Theatre of Oblique Pleasures, an unofficial fan piece for OP-ART's The Final Act</title>
+  <meta name="description" content="A toy theatre in nine acts inspired by the album The Final Act by OP-ART. Raise the curtain, move the light, move the paper figures. An unofficial fan piece.">
   <link rel="canonical" href="https://obliquepleasures.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Little Theatre of Oblique Pleasures">
-  <meta property="og:description" content="A toy theatre in nine acts for the album The Final Act by OP-ART. Raise the curtain, move the light, move the paper figures. An unofficial fan piece.">
+  <meta property="og:title" content="The Little Theatre of Oblique Pleasures, an unofficial fan piece for OP-ART's The Final Act">
+  <meta property="og:description" content="A toy theatre in nine acts inspired by the album The Final Act by OP-ART. Raise the curtain, move the light, move the paper figures. An unofficial fan piece.">
   <meta property="og:url" content="https://obliquepleasures.com/">
   <meta property="og:image" content="https://obliquepleasures.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -84,7 +84,6 @@
     .album-credit {
       margin: 1rem auto 0;
       font-size: clamp(1.25rem, 3.5vw, 1.75rem);
-      font-weight: 700;
       line-height: 1.2;
     }
     .album-credit cite { font-style: italic; }
@@ -544,11 +543,11 @@
   <a class="skip-link" href="#curtain-controls">Skip to the theatre controls</a>
   <div class="page">
     <header class="masthead">
-      <p class="eyebrow">A paper production</p>
+      <p class="eyebrow">An unofficial fan piece</p>
       <h1>The Little Theatre <span>of Oblique Pleasures</span></h1>
-      <p class="album-credit"><cite>The Final Act</cite> by OP-ART</p>
-      <p class="subtitle">a toy theatre in nine acts, for the album (Cititrax, 2024).</p>
-      <p class="unofficial">An unofficial fan piece. Not connected to OP-ART or Cititrax.</p>
+      <p class="subtitle">A toy theatre in nine acts</p>
+      <p class="album-credit">inspired by the album <cite><strong>The Final Act</strong></cite> by <strong>OP-ART</strong></p>
+      <p class="unofficial">Not connected to OP-ART or Cititrax.</p>
       <a class="album-link" href="https://op-art.bandcamp.com/album/the-final-act" target="_blank" rel="noopener noreferrer">Buy the album on Bandcamp <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </header>
 
@@ -640,6 +639,7 @@
       <p>Art direction by <a href="https://grantwilliams.ai/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Grant Williams<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <ul class="picture-credits" id="scene-credits"></ul>
       <p>Made with AI assistance.</p>
+      <p>A paper production.</p>
     </footer>
   </div>
   <noscript><p>This theatre needs JavaScript to raise its curtain and move its paper figures.</p></noscript>
@@ -1247,7 +1247,7 @@
           sceneExtraLink.appendChild(link);
           sceneExtraLink.hidden = false;
         }
-        document.title = `The Little Theatre of Oblique Pleasures — ${scene.title}`;
+        document.title = `The Little Theatre of Oblique Pleasures, an unofficial fan piece — ${scene.title}`;
         setLight(lightPosition);
         setFigure(figurePosition);
         scene.mount(sceneStage, sceneApi);
@@ -1319,15 +1319,15 @@
       };
     })();
   </script>
-  <script src="scenes/act-1.js?v=af1749b3"></script>
-  <script src="scenes/act-2.js?v=af1749b3"></script>
-  <script src="scenes/act-3.js?v=af1749b3"></script>
-  <script src="scenes/act-4.js?v=af1749b3"></script>
-  <script src="scenes/act-5.js?v=af1749b3"></script>
-  <script src="scenes/act-6.js?v=af1749b3"></script>
-  <script src="scenes/act-7.js?v=af1749b3"></script>
-  <script src="scenes/act-8.js?v=af1749b3"></script>
-  <script src="scenes/act-9.js?v=af1749b3"></script>
+  <script src="scenes/act-1.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-2.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-3.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-4.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-5.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-6.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-7.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-8.js?v=1bbe3eb7"></script>
+  <script src="scenes/act-9.js?v=1bbe3eb7"></script>
   <script>
     window.startTheatre();
     delete window.startTheatre;
