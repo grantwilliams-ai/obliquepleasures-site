@@ -1,0 +1,11 @@
+# The Cloudflare copy of the site stays out of search; obliquepleasures.com is the one address.
+https://obliquepleasures-site.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.obliquepleasures-site.pages.dev/*
+  X-Robots-Tag: noindex
+
+/404
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff

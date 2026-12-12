@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4d91f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src https://bandcamp.com https://*.bandcamp.com; base-uri 'none'; form-action 'none'">
+  <title>The Little Theatre of Oblique Pleasures</title>
+  <meta name="description" content="A toy theatre in nine acts for the album The Final Act by OP-ART. Raise the curtain, move the light, move the paper figures. An unofficial fan piece.">
+  <link rel="canonical" href="https://obliquepleasures.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Little Theatre of Oblique Pleasures">
+  <meta property="og:description" content="A toy theatre in nine acts for the album The Final Act by OP-ART. Raise the curtain, move the light, move the paper figures. An unofficial fan piece.">
+  <meta property="og:url" content="https://obliquepleasures.com/">
+  <meta property="og:image" content="https://obliquepleasures.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --lemon: #f4d91f;
+      --ink: #11110f;
+      --paper: #fffaf0;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--lemon); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px var(--paper);
+    }
+    .skip-link {
+      position: absolute;
+      top: -6rem;
+      left: 1rem;
+      z-index: 100;
+      padding: .75rem 1rem;
+      background: var(--ink);
+      color: var(--lemon);
+      font-weight: 700;
+    }
+    .skip-link:focus { top: 1rem; }
+    .page {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: clamp(.75rem, 3vw, 2rem);
+    }
+    .masthead {
+      margin: 0 auto clamp(1.25rem, 4vw, 2.25rem);
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 .75rem;
+      padding: .25rem .75rem;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 20ch;
+      margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5.5vw, 3.75rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.04;
+    }
+    h1 span { display: block; font-style: italic; }
+    .subtitle {
+      max-width: 58ch;
+      margin: 1rem auto .5rem;
+    }
+    .unofficial { margin: 0 auto 1.25rem; }
+    .album-link, .player-button {
+      display: inline-block;
+      min-height: 48px;
+      padding: .7rem 1rem;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--lemon);
+      box-shadow: 4px 4px 0 var(--paper);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .album-link:hover, .player-button:hover { background: var(--paper); color: var(--ink); }
+    .theatre {
+      border: 3px solid var(--ink);
+      background: var(--lemon);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .cue-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .35rem 1rem;
+      padding: .7rem 1rem;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .cue-bar p { margin: 0; }
+    .act-name { font-weight: 700; letter-spacing: .06em; }
+    .stage-and-rope {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 4.5rem;
+      gap: .65rem;
+      padding: .75rem;
+    }
+    .stage {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      border: 7px solid var(--ink);
+      background: var(--lemon);
+      box-shadow: inset 0 0 0 3px var(--paper);
+      isolation: isolate;
+    }
+    .scene-content, .scene-stage { position: absolute; inset: 0; }
+    .scene-content { z-index: 0; }
+    .stage.is-dark { background: var(--ink); }
+    .api-cutout {
+      position: absolute;
+      pointer-events: none;
+    }
+    .api-cutout-layer {
+      position: absolute;
+      inset: 0;
+      display: block;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      pointer-events: none;
+    }
+    .api-cutout-silhouette { filter: brightness(0); }
+    .api-cutout-photo { transition: opacity 160ms ease; }
+    .scene-note, .scene-extra-link {
+      margin: 0;
+      padding: 1rem;
+      border-top: 3px solid var(--ink);
+      background: var(--paper);
+    }
+    .scene-note { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; }
+    .scene-extra-link { font-weight: 700; }
+    .scene-extra-link a { text-underline-offset: .2em; }
+    .scenery {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .light-cone {
+      position: absolute;
+      top: 3.65rem;
+      bottom: 7%;
+      left: 50%;
+      width: 44%;
+      transform: translateX(-50%);
+      clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+      background: rgba(255, 250, 240, .55);
+      pointer-events: none;
+    }
+    .light-pool {
+      position: absolute;
+      left: 50%;
+      bottom: 5.5%;
+      width: 40%;
+      height: 11%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(255, 250, 240, .55);
+      pointer-events: none;
+    }
+    .lamp-track {
+      position: absolute;
+      z-index: 4;
+      top: 1rem;
+      left: 8%;
+      right: 8%;
+      height: 5px;
+      background: var(--ink);
+    }
+    .lamp {
+      position: absolute;
+      z-index: 6;
+      top: .35rem;
+      left: 50%;
+      width: 4rem;
+      height: 3.75rem;
+      padding: 0;
+      transform: translateX(-50%);
+      border: 0;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+    }
+    .lamp:active, .actor:active { cursor: grabbing; }
+    .lamp:disabled, .actor:disabled { cursor: default; }
+    .lamp::before {
+      content: "";
+      position: absolute;
+      top: .45rem;
+      left: 50%;
+      width: 4px;
+      height: 1rem;
+      transform: translateX(-50%);
+      background: var(--ink);
+    }
+    .lamp-shade {
+      position: absolute;
+      top: 1.25rem;
+      left: 50%;
+      width: 3.4rem;
+      height: 1.8rem;
+      transform: translateX(-50%);
+      clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+      background: var(--ink);
+    }
+    .lamp-shade::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: .4rem;
+      background: var(--paper);
+    }
+    .actor {
+      position: absolute;
+      z-index: 5;
+      left: 32%;
+      bottom: 8%;
+      width: 30%;
+      aspect-ratio: 470 / 506;
+      padding: 0;
+      transform: translateX(-50%);
+      border: 0;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+    }
+    .actor-frame {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      pointer-events: none;
+    }
+    .actor-silhouette { filter: brightness(0); }
+    .actor-photo { opacity: 0; }
+    .actor-shadow {
+      z-index: -1;
+      opacity: .24;
+      filter: brightness(0);
+      transform-origin: 50% 100%;
+    }
+    .curtain {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      overflow: hidden;
+      border-bottom: 8px solid var(--ink);
+      background: var(--lemon);
+      pointer-events: none;
+    }
+    .curtain-fold {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 22%;
+      border-right: 3px solid var(--ink);
+      background: linear-gradient(90deg, rgba(17, 17, 15, .18), rgba(255, 250, 240, .18) 48%, rgba(17, 17, 15, .12));
+    }
+    .curtain-fold:nth-child(1) { left: -2%; }
+    .curtain-fold:nth-child(2) { left: 18%; }
+    .curtain-fold:nth-child(3) { left: 38%; }
+    .curtain-fold:nth-child(4) { left: 58%; }
+    .curtain-fold:nth-child(5) { left: 78%; }
+    .curtain-title {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      width: min(72%, 28rem);
+      padding: .8rem;
+      transform: translate(-50%, -50%) rotate(-2deg);
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 6px 6px 0 var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.25rem, 4vw, 2.5rem);
+      font-style: italic;
+      text-align: center;
+    }
+    .valance {
+      position: absolute;
+      z-index: 21;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2rem;
+      pointer-events: none;
+    }
+    .rope-column {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-width: 0;
+      border-left: 2px solid var(--ink);
+    }
+    .rope-track { position: relative; min-height: 0; }
+    .rope-line {
+      position: absolute;
+      top: .75rem;
+      bottom: .75rem;
+      left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      background: var(--ink);
+    }
+    .pulley {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1.5rem;
+      height: 1.5rem;
+      transform: translateX(-50%);
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lemon);
+    }
+    .rope-handle {
+      position: absolute;
+      z-index: 2;
+      top: .5rem;
+      left: 50%;
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+      transform: translateX(-50%);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: inset 0 0 0 9px var(--lemon);
+      cursor: grab;
+      touch-action: none;
+    }
+    .rope-handle:active { cursor: grabbing; }
+    .rope-action {
+      margin: .5rem 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding: 1rem;
+      border-top: 3px solid var(--ink);
+      background: var(--paper);
+    }
+    .control-group { min-width: 0; }
+    .control-group label {
+      display: block;
+      margin-bottom: .25rem;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      background: transparent;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: var(--ink); }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 28px;
+      height: 28px;
+      margin-top: -12px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lemon);
+      -webkit-appearance: none;
+    }
+    input[type="range"]::-moz-range-track { height: 5px; background: var(--ink); }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lemon);
+    }
+    input[type="range"]:disabled { cursor: default; opacity: .45; }
+    .range-ends { display: flex; justify-content: space-between; gap: 1rem; }
+    .programme, .player {
+      margin-top: 2rem;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .section-heading {
+      margin: 0;
+      padding: .85rem 1rem;
+      border-bottom: 3px solid var(--ink);
+      background: var(--lemon);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+    .acts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .acts li {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      gap: .25rem .75rem;
+      align-items: baseline;
+      padding: .8rem 1rem;
+      border-bottom: 1px solid var(--ink);
+    }
+    .acts li:last-child { border-bottom: 0; }
+    .acts .current { background: var(--lemon); }
+    .act-number { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    .track-title { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+    .act-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      cursor: pointer;
+    }
+    .act-button:disabled { cursor: default; }
+    .duration { font-variant-numeric: tabular-nums; }
+    .build-state { grid-column: 2 / -1; }
+    .player { padding-bottom: 1rem; text-align: center; }
+    .player .section-heading { margin-bottom: 1rem; }
+    .bandcamp-frame {
+      display: block;
+      width: calc(100% - 2rem);
+      min-height: 24rem;
+      margin: 1rem auto 0;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+    .credits {
+      margin: 2rem 0 0;
+      padding: 1rem 0 0;
+      border-top: 3px solid var(--ink);
+    }
+    .credits p { margin: 0; }
+    .picture-credits { margin: .75rem 0; padding-left: 1.5rem; }
+    .picture-credits li + li { margin-top: .4rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 600px) {
+      .stage-and-rope { grid-template-columns: minmax(0, 1fr) 3.5rem; gap: .5rem; padding: .5rem; }
+      .stage { aspect-ratio: 4 / 5; border-width: 5px; }
+      .actor { width: 40%; }
+      .controls { grid-template-columns: 1fr; gap: .75rem; padding: .75rem; }
+      .cue-bar { padding: .65rem .75rem; }
+      .theatre { box-shadow: 5px 5px 0 var(--ink); }
+      .acts li { grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: .25rem .5rem; padding: .75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    @media (forced-colors: active) {
+      .actor-photo { opacity: 1 !important; }
+      .actor-silhouette, .actor-shadow { display: none; }
+      .light-cone, .light-pool { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#curtain-controls">Skip to the theatre controls</a>
+  <div class="page">
+    <header class="masthead">
+      <p class="eyebrow">A paper production</p>
+      <h1>The Little Theatre <span>of Oblique Pleasures</span></h1>
+      <p class="subtitle">a toy theatre in nine acts, for the album <cite>The Final Act</cite> by OP-ART (Cititrax, 2024).</p>
+      <p class="unofficial">An unofficial fan piece. Not connected to OP-ART or Cititrax.</p>
+      <a class="album-link" href="https://op-art.bandcamp.com/album/the-final-act" target="_blank" rel="noopener noreferrer">Buy the album on Bandcamp <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    </header>
+
+    <main>
+      <section class="theatre" aria-labelledby="scene-heading">
+        <div class="cue-bar">
+          <p class="act-name" id="scene-heading">ACT IV · THE MAGIC HOUR · 4:46</p>
+          <p id="curtain-state" role="status" aria-live="polite">Curtain is down.</p>
+        </div>
+        <div class="stage-and-rope">
+          <div class="stage" id="stage">
+            <div class="scene-content" id="scene-content" inert aria-hidden="true">
+              <div class="scene-stage" id="scene-stage"></div>
+              <div class="light-cone" id="light-cone"></div>
+              <div class="light-pool" id="light-pool"></div>
+              <div class="lamp-track" aria-hidden="true"></div>
+              <button class="lamp" id="lamp" type="button" aria-label="Move the light" disabled>
+                <span class="lamp-shade" aria-hidden="true"></span>
+              </button>
+              <button class="actor" id="actor" type="button" aria-label="Move the paper figure. Frame 1 of 12." disabled>
+                <span class="actor-frame actor-shadow" id="actor-shadow" aria-hidden="true"></span>
+                <span class="actor-frame actor-silhouette" id="actor-silhouette" aria-hidden="true"></span>
+                <span class="actor-frame actor-photo" id="actor-photo" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="curtain" id="curtain" aria-hidden="true">
+              <span class="curtain-fold"></span>
+              <span class="curtain-fold"></span>
+              <span class="curtain-fold"></span>
+              <span class="curtain-fold"></span>
+              <span class="curtain-fold"></span>
+              <span class="curtain-title">The Magic Hour</span>
+            </div>
+            <svg class="valance" viewBox="0 0 900 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0H900V12A45 24 0 0 1 810 12A45 24 0 0 1 720 12A45 24 0 0 1 630 12A45 24 0 0 1 540 12A45 24 0 0 1 450 12A45 24 0 0 1 360 12A45 24 0 0 1 270 12A45 24 0 0 1 180 12A45 24 0 0 1 90 12A45 24 0 0 1 0 12Z" fill="#11110f"/>
+            </svg>
+          </div>
+          <div class="rope-column">
+            <div class="rope-track" id="rope-track">
+              <div class="rope-line" aria-hidden="true"></div>
+              <div class="pulley" aria-hidden="true"></div>
+              <button class="rope-handle" id="rope-handle" type="button" aria-label="Raise the curtain" aria-expanded="false"></button>
+            </div>
+            <p class="rope-action" id="rope-action">Raise the curtain</p>
+          </div>
+        </div>
+        <div class="controls" id="curtain-controls">
+          <div class="control-group">
+            <label for="light-control" id="light-label">Move the light</label>
+            <input id="light-control" type="range" min="0" max="100" step="1" value="72" aria-valuetext="Light at 72 percent; figure in silhouette" disabled>
+            <div class="range-ends" aria-hidden="true"><span>House left</span><span>House right</span></div>
+          </div>
+          <div class="control-group">
+            <label for="figure-control" id="figure-label">Move the paper figure</label>
+            <input id="figure-control" type="range" min="0" max="11" step="1" value="2" aria-valuetext="Frame 3 of 12; left of stage" disabled>
+            <div class="range-ends" aria-hidden="true"><span>Stage left</span><span>Stage right</span></div>
+          </div>
+        </div>
+        <p class="scene-note" id="scene-note" hidden></p>
+        <p class="scene-extra-link" id="scene-extra-link" hidden></p>
+        <p class="sr-only" id="scene-description">A lemon-yellow paper stage with black cut-out flats. A photographic woman opens a parasol as she crosses the stage. The moving lamp blends her between a black paper silhouette and the original photograph.</p>
+      </section>
+
+      <section class="programme" aria-labelledby="programme-heading">
+        <h2 class="section-heading" id="programme-heading">Programme · nine acts</h2>
+        <ol class="acts" id="acts">
+          <li data-act="1"><span class="act-number">I</span><span class="track-title">The Final Act</span><span class="duration">5:34</span><span class="build-state">Not built yet</span></li>
+          <li data-act="2"><span class="act-number">II</span><span class="track-title">Sensitive Material</span><span class="duration">5:26</span><span class="build-state">Not built yet</span></li>
+          <li data-act="3"><span class="act-number">III</span><span class="track-title">11 Stars (feat. Martin Dupont)</span><span class="duration">5:35</span><span class="build-state">Not built yet</span></li>
+          <li data-act="4"><span class="act-number">IV</span><span class="track-title">The Magic Hour</span><span class="duration">4:46</span><span class="build-state">Not built yet</span></li>
+          <li data-act="5"><span class="act-number">V</span><span class="track-title">Dystopian Custodian</span><span class="duration">5:45</span><span class="build-state">Not built yet</span></li>
+          <li data-act="6"><span class="act-number">VI</span><span class="track-title">Fifth Column</span><span class="duration">3:43</span><span class="build-state">Not built yet</span></li>
+          <li data-act="7"><span class="act-number">VII</span><span class="track-title">Hardscape</span><span class="duration">4:27</span><span class="build-state">Not built yet</span></li>
+          <li data-act="8"><span class="act-number">VIII</span><span class="track-title">Polyurethane</span><span class="duration">4:19</span><span class="build-state">Not built yet</span></li>
+          <li data-act="9"><span class="act-number">IX</span><span class="track-title">A Lemon In The Limelight</span><span class="duration">4:47</span><span class="build-state">Not built yet</span></li>
+        </ol>
+      </section>
+
+      <section class="player" id="player-section" aria-labelledby="player-heading" hidden>
+        <h2 class="section-heading" id="player-heading">The album</h2>
+        <button class="player-button" id="player-button" type="button" hidden>Play the album here (loads Bandcamp's player)</button>
+        <div id="player-container"></div>
+      </section>
+    </main>
+
+    <footer class="credits">
+      <p>Art direction by <a href="https://grantwilliams.ai/" style="color:inherit;text-decoration:underline">Grant Williams</a>.</p>
+      <ul class="picture-credits" id="scene-credits"></ul>
+      <p>Made with heavy AI assistance.</p>
+    </footer>
+  </div>
+  <noscript><p>This theatre needs JavaScript to raise its curtain and move its paper figures.</p></noscript>
+
+  <script>
+    const BANDCAMP_EMBED_SRC = "https://bandcamp.com/EmbeddedPlayer/album=422885615/size=large/bgcol=ffffff/linkcol=333333/tracklist=true/artwork=small/transparent=true/";
+
+    (() => {
+      "use strict";
+
+      const stage = document.getElementById("stage");
+      const sceneStage = document.getElementById("scene-stage");
+      const sceneContent = document.getElementById("scene-content");
+      const sceneHeading = document.getElementById("scene-heading");
+      const sceneDescription = document.getElementById("scene-description");
+      const sceneCredits = document.getElementById("scene-credits");
+      const sceneNote = document.getElementById("scene-note");
+      const sceneExtraLink = document.getElementById("scene-extra-link");
+      const curtain = document.getElementById("curtain");
+      const curtainTitle = curtain.querySelector(".curtain-title");
+      const curtainState = document.getElementById("curtain-state");
+      const ropeTrack = document.getElementById("rope-track");
+      const ropeHandle = document.getElementById("rope-handle");
+      const ropeAction = document.getElementById("rope-action");
+      const lamp = document.getElementById("lamp");
+      const lightControl = document.getElementById("light-control");
+      const lightLabel = document.getElementById("light-label");
+      const lightCone = document.getElementById("light-cone");
+      const lightPool = document.getElementById("light-pool");
+      const actor = document.getElementById("actor");
+      const figureControl = document.getElementById("figure-control");
+      const figureLabel = document.getElementById("figure-label");
+      const actorPhoto = document.getElementById("actor-photo");
+      const actorSilhouette = document.getElementById("actor-silhouette");
+      const actorShadow = document.getElementById("actor-shadow");
+      const actorFrames = [actorShadow, actorSilhouette, actorPhoto];
+      const actsList = document.getElementById("acts");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const clamp = value => Math.max(0, Math.min(1, value));
+      const romanActs = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+      const scenes = new Map();
+      const lightListeners = new Set();
+      const figureListeners = new Set();
+      const sceneResources = new Set();
+      const lightParts = {
+        lamp,
+        cone: lightCone,
+        pool: lightPool,
+        track: document.querySelector(".lamp-track")
+      };
+      const lightPartDefaults = new Map(Object.values(lightParts).map(element => [element, {
+        cssText: element.style.cssText,
+        html: element.innerHTML,
+        hidden: element.hidden
+      }]));
+      let lightSampler = null;
+      let curtainPosition = 0;
+      let curtainAnimation = 0;
+      let lightPosition = .72;
+      let figurePosition = 2 / 11;
+      let sceneAvailable = false;
+      let currentScene = null;
+      let currentAct = 1;
+      let switchingAct = false;
+      let spriteState = null;
+
+      function defaultLightText(position, illumination) {
+        const litState = illumination > .85 ? "figure in full light" : illumination > .08 ? "figure partly lit" : "figure in silhouette";
+        return `Light at ${Math.round(position * 100)} percent; ${litState}`;
+      }
+
+      function defaultFigureText(position, frame, frames) {
+        const side = position < .34 ? "left" : position > .67 ? "right" : "centre";
+        return spriteState ? `Frame ${frame + 1} of ${frames}; ${side} of stage` : `Figure at ${Math.round(position * 100)} percent; ${side} of stage`;
+      }
+
+      function defaultControlOptions() {
+        return {
+          light: { label: "Move the light", min: 0, max: 100, step: 1, ends: ["House left", "House right"], valueText: defaultLightText },
+          figure: { label: "Move the paper figure", min: 0, max: 11, step: 1, ends: ["Stage left", "Stage right"], valueText: defaultFigureText }
+        };
+      }
+
+      let controlOptions = defaultControlOptions();
+
+      // One tidy list for the whole theatre. Each scene still carries its own full
+      // credit lines (scene.credits) as the record; this is what visitors read.
+      const PICTURE_CREDITS = [
+        "Eadweard Muybridge, Woman Opening Parasol, [Woman with a Fan] and [Horse and Rider Galloping], photographs, 1883–1886, printed 1887. The Metropolitan Museum of Art, 38.82.1, 44.34.2 and 1991.1135.9.69. Public domain.",
+        "Giovanni Battista Piranesi, The Pyramid of Gaius Cestius, The Theatre of Marcellus, The Arch of Septimius Severus, The Arch of Titus and The Colosseum, etchings, ca. 1756–1776. The Metropolitan Museum of Art, 37.17.7, 37.45.3(51), 37.45.3(63), 64.521.4 and 59.570.426. Public domain.",
+        "Courier Litho. Co., Buffalo, three burlesque posters, c1899. Library of Congress, Prints and Photographs Division, LC-USZC4-8947, LC-USZC4-10766 and POS - TH - BUR .U9, no. 5. No known restrictions on publication.",
+        "B. J. Falk, Loie Fuller, photograph, 1896. Library of Congress, Prints and Photographs Division, LC-DIG-ds-14966. No known restrictions on publication.",
+        "Bain News Service, ARGUS, photograph, 1918. Library of Congress, Prints and Photographs Division, LC-DIG-ggbain-29186. No known restrictions on publication.",
+        "Hermann von Helmholtz, Handbuch der physiologischen Optik, Fig. 179, 1867. Scan: University of California Libraries, Internet Archive. Not in copyright.",
+        "Silvanus P. Thompson, Light Visible and Invisible, Fig. 60, 1897. Scan: University of Toronto, Internet Archive. Not in copyright.",
+        "Jan Davidsz de Heem, Still Life with a Glass and Oysters (detail), ca. 1640. The Metropolitan Museum of Art, 71.78. Public domain.",
+        "French 19th Century, Melon and Lemon (detail), c. 1900. National Gallery of Art, Washington. Public domain."
+      ];
+
+      function renderCredits() {
+        sceneCredits.replaceChildren(...PICTURE_CREDITS.map(credit => {
+          const item = document.createElement("li");
+          item.textContent = credit;
+          return item;
+        }));
+      }
+
+      function refreshProgramme() {
+        actsList.querySelectorAll("li[data-act]").forEach(item => {
+          const act = Number(item.dataset.act);
+          const scene = scenes.get(act);
+          const isCurrent = act === currentAct && currentScene === scene;
+          item.classList.toggle("current", isCurrent);
+          if (isCurrent) item.setAttribute("aria-current", "true");
+          else item.removeAttribute("aria-current");
+          item.querySelector(".build-state").textContent = !scene ? "Not built yet" : isCurrent ? "This act is open" : "Scene ready";
+          let button = item.querySelector(".act-button");
+          if (scene) {
+            if (!button) {
+              button = document.createElement("button");
+              button.type = "button";
+              button.className = "track-title act-button";
+              button.addEventListener("click", () => chooseAct(act, true));
+              item.querySelector(".track-title").replaceWith(button);
+            }
+            button.textContent = scene.title;
+            button.disabled = switchingAct;
+            item.querySelector(".duration").textContent = scene.length;
+          }
+        });
+      }
+
+      function registerScene(scene) {
+        if (!scene || !Number.isInteger(scene.act) || scene.act < 1 || scene.act > 9) throw new Error("A scene needs an act number from 1 to 9.");
+        if (scenes.has(scene.act)) throw new Error(`Act ${scene.act} already has a scene.`);
+        if (!scene.title || !scene.length || typeof scene.mount !== "function") throw new Error("A scene needs title, length and mount(stage, api).");
+        if (scene.credits !== undefined && typeof scene.credits !== "string" && (!Array.isArray(scene.credits) || scene.credits.some(credit => typeof credit !== "string"))) throw new Error("Scene credits must be a string or an array of strings.");
+        if (scene.note !== undefined && typeof scene.note !== "string") throw new Error("A scene note must be a string.");
+        if (scene.link !== undefined && (!scene.link || typeof scene.link.text !== "string" || !scene.link.text || typeof scene.link.href !== "string" || !/^https:\/\//.test(scene.link.href))) {
+          throw new Error("A scene link needs visible text and an https URL.");
+        }
+        scenes.set(scene.act, scene);
+        renderCredits();
+        refreshProgramme();
+      }
+
+      function ropeRange() {
+        return Math.max(1, ropeTrack.clientHeight - 64);
+      }
+
+      function setSceneAvailable(available) {
+        if (sceneAvailable === available) return;
+        sceneAvailable = available;
+        sceneContent.inert = !available;
+        sceneContent.setAttribute("aria-hidden", String(!available));
+        lamp.disabled = !available;
+        actor.disabled = !available;
+        lightControl.disabled = !available;
+        figureControl.disabled = !available;
+      }
+
+      function applyCurtain(position) {
+        curtainPosition = clamp(position);
+        curtain.style.transform = `translateY(${-curtainPosition * 100}%)`;
+        ropeHandle.style.transform = `translate(-50%, ${curtainPosition * ropeRange()}px)`;
+      }
+
+      function settleCurtain() {
+        const open = curtainPosition > .99;
+        setSceneAvailable(open);
+        curtainState.textContent = open ? "Curtain is up." : "Curtain is down.";
+        ropeAction.textContent = open ? "Lower the curtain" : "Raise the curtain";
+        ropeHandle.setAttribute("aria-label", open ? "Lower the curtain" : "Raise the curtain");
+        ropeHandle.setAttribute("aria-expanded", String(open));
+      }
+
+      function animateCurtain(target, onComplete = () => {}) {
+        cancelAnimationFrame(curtainAnimation);
+        if (target === 0) setSceneAvailable(false);
+        if (reducedMotion.matches) {
+          applyCurtain(target);
+          settleCurtain();
+          onComplete();
+          return;
+        }
+        const from = curtainPosition;
+        const start = performance.now();
+        const duration = 850;
+        function frame(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+          applyCurtain(from + (target - from) * eased);
+          if (progress < 1) curtainAnimation = requestAnimationFrame(frame);
+          else {
+            settleCurtain();
+            onComplete();
+          }
+        }
+        curtainAnimation = requestAnimationFrame(frame);
+      }
+
+      let ropeDragging = false;
+      let ropeStartY = 0;
+      let ropeStartPosition = 0;
+      let ropeTravel = 0;
+      let suppressRopeClick = false;
+
+      ropeHandle.addEventListener("pointerdown", event => {
+        cancelAnimationFrame(curtainAnimation);
+        ropeDragging = true;
+        ropeStartY = event.clientY;
+        ropeStartPosition = curtainPosition;
+        ropeTravel = 0;
+        suppressRopeClick = false;
+        ropeHandle.setPointerCapture(event.pointerId);
+      });
+      ropeHandle.addEventListener("pointermove", event => {
+        if (!ropeDragging) return;
+        const distance = event.clientY - ropeStartY;
+        ropeTravel = Math.max(ropeTravel, Math.abs(distance));
+        if (ropeTravel >= 6) suppressRopeClick = true;
+        applyCurtain(ropeStartPosition + distance / ropeRange());
+        if (curtainPosition < .99) setSceneAvailable(false);
+      });
+      function endRopeDrag() {
+        if (!ropeDragging) return;
+        ropeDragging = false;
+        animateCurtain(curtainPosition >= .5 ? 1 : 0);
+      }
+      ropeHandle.addEventListener("pointerup", endRopeDrag);
+      ropeHandle.addEventListener("pointercancel", endRopeDrag);
+      ropeHandle.addEventListener("click", () => {
+        if (suppressRopeClick) {
+          suppressRopeClick = false;
+          return;
+        }
+        animateCurtain(curtainPosition > .5 ? 0 : 1);
+      });
+      ropeHandle.addEventListener("keydown", event => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          animateCurtain(event.key === "ArrowDown" ? 1 : 0);
+        }
+      });
+
+      function updateControlText() {
+        const illumination = Number(actorPhoto.style.opacity || 0);
+        const frame = spriteState ? spriteState.frame : Math.round(figurePosition * 100);
+        const frames = spriteState ? spriteState.sprite.frames : 101;
+        lightControl.setAttribute("aria-valuetext", controlOptions.light.valueText(lightPosition, illumination));
+        figureControl.setAttribute("aria-valuetext", controlOptions.figure.valueText(figurePosition, frame, frames));
+        actor.setAttribute("aria-label", spriteState ? `${controlOptions.figure.label}. Frame ${frame + 1} of ${frames}.` : controlOptions.figure.label);
+      }
+
+      function setControlInput(input, options, position) {
+        const raw = options.min + position * (options.max - options.min);
+        const stepped = options.min + Math.round((raw - options.min) / options.step) * options.step;
+        const bounded = Math.max(options.min, Math.min(options.max, stepped));
+        input.value = String(Number(bounded.toFixed(6)));
+      }
+
+      function applyControlOptions() {
+        lightLabel.textContent = controlOptions.light.label;
+        figureLabel.textContent = controlOptions.figure.label;
+        lamp.setAttribute("aria-label", controlOptions.light.label);
+        lightControl.min = String(controlOptions.light.min);
+        lightControl.max = String(controlOptions.light.max);
+        lightControl.step = String(controlOptions.light.step);
+        figureControl.min = String(controlOptions.figure.min);
+        figureControl.max = String(controlOptions.figure.max);
+        figureControl.step = String(controlOptions.figure.step);
+        const lightEnds = lightControl.closest(".control-group").querySelector(".range-ends").children;
+        const figureEnds = figureControl.closest(".control-group").querySelector(".range-ends").children;
+        lightEnds[0].textContent = controlOptions.light.ends[0];
+        lightEnds[1].textContent = controlOptions.light.ends[1];
+        figureEnds[0].textContent = controlOptions.figure.ends[0];
+        figureEnds[1].textContent = controlOptions.figure.ends[1];
+        setControlInput(lightControl, controlOptions.light, lightPosition);
+        setControlInput(figureControl, controlOptions.figure, figurePosition);
+        updateControlText();
+      }
+
+      function notifyListeners(listeners, position) {
+        [...listeners].forEach(listener => listener(position));
+      }
+
+      function setLight(position) {
+        lightPosition = clamp(position);
+        const x = 12 + lightPosition * 76;
+        lamp.style.left = `${x}%`;
+        lightCone.style.left = `${x}%`;
+        lightPool.style.left = `${x}%`;
+        setControlInput(lightControl, controlOptions.light, lightPosition);
+        updateControlText();
+        notifyListeners(lightListeners, lightPosition);
+      }
+
+      function setFigure(position) {
+        figurePosition = clamp(position);
+        setControlInput(figureControl, controlOptions.figure, figurePosition);
+        updateControlText();
+        notifyListeners(figureListeners, figurePosition);
+      }
+
+      function controlValue(input, options) {
+        return clamp((Number(input.value) - options.min) / (options.max - options.min));
+      }
+
+      lightControl.addEventListener("input", () => setLight(controlValue(lightControl, controlOptions.light)));
+      figureControl.addEventListener("input", () => setFigure(controlValue(figureControl, controlOptions.figure)));
+
+      function validateSprite(sprite) {
+        if (!sprite || !sprite.src || !Number.isInteger(sprite.columns) || !Number.isInteger(sprite.rows) || !Number.isInteger(sprite.frames) || sprite.frames < 1 || sprite.frames > sprite.columns * sprite.rows || !(sprite.width > 0) || !(sprite.height > 0)) {
+          throw new Error("Invalid sprite description.");
+        }
+      }
+
+      function getLightAt(x, y) {
+        if (lightSampler) return clamp(Number(lightSampler(x, y, lightPosition)) || 0);
+        const lampX = 12 + lightPosition * 76;
+        return clamp(1 - Math.abs(x - lampX) / 24);
+      }
+
+      function restoreLightAppearance() {
+        for (const [element, defaults] of lightPartDefaults) {
+          element.style.cssText = defaults.cssText;
+          element.innerHTML = defaults.html;
+          element.hidden = defaults.hidden;
+        }
+      }
+
+      function makeCutout(source, options, isSprite) {
+        const parent = options.parent || sceneStage;
+        if (!(parent instanceof Element)) throw new Error("A cut-out parent must be a DOM element.");
+        const element = document.createElement("div");
+        element.className = `api-cutout${options.className ? ` ${options.className}` : ""}`;
+        element.setAttribute("aria-hidden", "true");
+        if (options.transformOrigin) element.style.transformOrigin = options.transformOrigin;
+        const silhouette = document.createElement("span");
+        const photo = document.createElement("span");
+        const layers = isSprite ? [silhouette, photo] : [photo];
+        layers.forEach(layer => {
+          layer.className = "api-cutout-layer";
+          layer.style.backgroundImage = `url(${JSON.stringify(source.src)})`;
+          layer.style.backgroundSize = "100% 100%";
+          element.appendChild(layer);
+        });
+        if (isSprite) {
+          silhouette.classList.add("api-cutout-silhouette");
+          photo.classList.add("api-cutout-photo");
+        }
+        const state = {
+          x: 50, y: 80, width: 20, height: null,
+          anchorX: .5, anchorY: 1, zIndex: 2, transform: ""
+        };
+        let selectedFrame = 0;
+        let destroyed = false;
+        function renderPosition() {
+          element.style.left = `${state.x}%`;
+          element.style.top = `${state.y}%`;
+          element.style.width = `${state.width}%`;
+          element.style.height = state.height === null ? "" : `${state.height}%`;
+          element.style.aspectRatio = state.height === null ? `${source.width} / ${source.height}` : "auto";
+          element.style.zIndex = String(state.zIndex);
+          element.style.transform = `translate(${-state.anchorX * 100}%, ${-state.anchorY * 100}%) ${state.transform}`;
+        }
+        function renderFrame(frame) {
+          selectedFrame = Math.max(0, Math.min(source.frames - 1, Math.round(frame)));
+          const column = selectedFrame % source.columns;
+          const row = Math.floor(selectedFrame / source.columns);
+          layers.forEach(layer => {
+            layer.style.backgroundSize = `${source.columns * 100}% ${source.rows * 100}%`;
+            layer.style.backgroundPosition = `${source.columns > 1 ? column * 100 / (source.columns - 1) : 0}% ${source.rows > 1 ? row * 100 / (source.rows - 1) : 0}%`;
+          });
+        }
+        const handle = {
+          element,
+          photo,
+          silhouette: isSprite ? silhouette : null,
+          get frame() { return selectedFrame; },
+          setFrame: renderFrame,
+          setBlend(value) {
+            if (isSprite) photo.style.opacity = String(clamp(value));
+          },
+          setOpacity(value) { element.style.opacity = String(clamp(value)); },
+          setHidden(hidden) { element.hidden = Boolean(hidden); },
+          setTransform(transform) {
+            state.transform = typeof transform === "string" ? transform : "";
+            renderPosition();
+          },
+          setPosition(position = {}) {
+            for (const name of ["x", "y", "width", "height", "anchorX", "anchorY", "zIndex"]) {
+              if (position[name] === undefined) continue;
+              if (position[name] === null && name === "height") state.height = null;
+              else if (Number.isFinite(position[name])) state[name] = position[name];
+              else throw new Error(`Invalid cut-out ${name}.`);
+            }
+            if (!(state.width > 0) || !(state.height === null || state.height > 0)) throw new Error("Cut-out dimensions must be positive.");
+            renderPosition();
+          },
+          destroy() {
+            if (destroyed) return;
+            destroyed = true;
+            element.remove();
+            sceneResources.delete(handle);
+          }
+        };
+        parent.appendChild(element);
+        sceneResources.add(handle);
+        handle.setPosition(options);
+        if (isSprite) {
+          renderFrame(options.frame || 0);
+          handle.setBlend(options.blend === undefined ? 1 : options.blend);
+        }
+        if (options.opacity !== undefined) handle.setOpacity(options.opacity);
+        if (options.hidden) handle.setHidden(true);
+        return handle;
+      }
+
+      const sceneApi = {
+        getLightPosition: () => lightPosition,
+        getFigurePosition: () => figurePosition,
+        getLightAt,
+        onLightChange(callback) {
+          lightListeners.add(callback);
+          return () => lightListeners.delete(callback);
+        },
+        onFigureChange(callback) {
+          figureListeners.add(callback);
+          return () => figureListeners.delete(callback);
+        },
+        setLightSampler(callback) {
+          if (callback !== null && typeof callback !== "function") throw new Error("A light sampler must be a function or null.");
+          lightSampler = callback;
+        },
+        setStageOptions(options = {}) {
+          if (options.dark !== undefined) stage.classList.toggle("is-dark", Boolean(options.dark));
+        },
+        setLightAppearance(options = {}) {
+          for (const [name, appearance] of Object.entries(options)) {
+            const element = lightParts[name];
+            if (!element || !appearance) throw new Error("Unknown light appearance part.");
+            if (appearance.hidden !== undefined) element.hidden = Boolean(appearance.hidden);
+            if (appearance.html !== undefined) element.innerHTML = String(appearance.html);
+            if (appearance.style) Object.assign(element.style, appearance.style);
+          }
+        },
+        createSprite(sprite, options = {}) {
+          validateSprite(sprite);
+          return makeCutout(sprite, options, true);
+        },
+        createImage(image, options = {}) {
+          if (!image || !image.src || !(image.width > 0) || !(image.height > 0)) throw new Error("Invalid image description.");
+          return makeCutout({ ...image, columns: 1, rows: 1, frames: 1 }, options, false);
+        },
+        setControls(options = {}) {
+          for (const name of ["light", "figure"]) {
+            if (!options[name]) continue;
+            controlOptions[name] = { ...controlOptions[name], ...options[name] };
+            const control = controlOptions[name];
+            if (!control.label || !Number.isFinite(control.min) || !Number.isFinite(control.max) || control.max <= control.min || !Number.isFinite(control.step) || control.step <= 0 || !Array.isArray(control.ends) || control.ends.length !== 2 || typeof control.valueText !== "function") {
+              throw new Error(`Invalid ${name} control options.`);
+            }
+          }
+          applyControlOptions();
+        },
+        placeSprite(sprite, frame) {
+          validateSprite(sprite);
+          const selectedFrame = Math.max(0, Math.min(sprite.frames - 1, Math.round(frame)));
+          spriteState = { sprite, frame: selectedFrame };
+          const column = selectedFrame % sprite.columns;
+          const row = Math.floor(selectedFrame / sprite.columns);
+          const backgroundPosition = `${sprite.columns > 1 ? column * 100 / (sprite.columns - 1) : 0}% ${sprite.rows > 1 ? row * 100 / (sprite.rows - 1) : 0}%`;
+          actor.hidden = false;
+          actor.style.left = `${20 + figurePosition * 60}%`;
+          actor.style.aspectRatio = `${sprite.width} / ${sprite.height}`;
+          actorFrames.forEach(actorFrame => {
+            actorFrame.style.backgroundImage = `url(${JSON.stringify(sprite.src)})`;
+            actorFrame.style.backgroundSize = `${sprite.columns * 100}% ${sprite.rows * 100}%`;
+            actorFrame.style.backgroundPosition = backgroundPosition;
+          });
+          const actorX = 20 + figurePosition * 60;
+          const illumination = getLightAt(actorX, 0);
+          actorPhoto.style.opacity = illumination.toFixed(3);
+          const direction = Math.sign(actorX - lampX()) || 1;
+          actorShadow.style.transform = `translateX(${direction * 28}%) skewX(${-direction * 34}deg) scaleY(.34)`;
+          updateControlText();
+        }
+      };
+
+      function lampX() {
+        return 12 + lightPosition * 76;
+      }
+
+      let lampDragging = false;
+      lamp.addEventListener("pointerdown", event => {
+        lampDragging = true;
+        lamp.setPointerCapture(event.pointerId);
+      });
+      lamp.addEventListener("pointermove", event => {
+        if (!lampDragging) return;
+        const bounds = stage.getBoundingClientRect();
+        const horizontal = clamp((event.clientX - bounds.left) / bounds.width);
+        setLight((horizontal - .12) / .76);
+      });
+      function endLampDrag() { lampDragging = false; }
+      lamp.addEventListener("pointerup", endLampDrag);
+      lamp.addEventListener("pointercancel", endLampDrag);
+      lamp.addEventListener("keydown", event => {
+        let next = lightPosition;
+        if (event.key === "ArrowLeft" || event.key === "ArrowDown") next -= .02;
+        else if (event.key === "ArrowRight" || event.key === "ArrowUp") next += .02;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = 1;
+        else return;
+        event.preventDefault();
+        setLight(next);
+      });
+
+      let actorDragging = false;
+      let actorStartX = 0;
+      let actorStartPosition = 0;
+      actor.addEventListener("pointerdown", event => {
+        actorDragging = true;
+        actorStartX = event.clientX;
+        actorStartPosition = figurePosition;
+        actor.setPointerCapture(event.pointerId);
+      });
+      actor.addEventListener("pointermove", event => {
+        if (!actorDragging) return;
+        const bounds = stage.getBoundingClientRect();
+        setFigure(actorStartPosition + (event.clientX - actorStartX) / (bounds.width * .6));
+      });
+      function endActorDrag() { actorDragging = false; }
+      actor.addEventListener("pointerup", endActorDrag);
+      actor.addEventListener("pointercancel", endActorDrag);
+      actor.addEventListener("keydown", event => {
+        let next = figurePosition;
+        const figureStep = controlOptions.figure.step / (controlOptions.figure.max - controlOptions.figure.min);
+        if (event.key === "ArrowLeft" || event.key === "ArrowDown") next -= figureStep;
+        else if (event.key === "ArrowRight" || event.key === "ArrowUp") next += figureStep;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = 1;
+        else return;
+        event.preventDefault();
+        setFigure(next);
+      });
+
+      function mountAct(act) {
+        const scene = scenes.get(act);
+        if (!scene) return;
+        if (currentScene && typeof currentScene.unmount === "function") currentScene.unmount();
+        lightListeners.clear();
+        figureListeners.clear();
+        [...sceneResources].forEach(resource => resource.destroy());
+        sceneStage.replaceChildren();
+        lightSampler = null;
+        restoreLightAppearance();
+        stage.classList.remove("is-dark");
+        sceneNote.hidden = true;
+        sceneNote.textContent = "";
+        sceneExtraLink.hidden = true;
+        sceneExtraLink.replaceChildren();
+        actor.hidden = true;
+        spriteState = null;
+        actorPhoto.style.opacity = "0";
+        actorFrames.forEach(actorFrame => {
+          actorFrame.style.backgroundImage = "";
+          actorFrame.style.backgroundSize = "";
+          actorFrame.style.backgroundPosition = "";
+        });
+        controlOptions = defaultControlOptions();
+        currentScene = scene;
+        currentAct = act;
+        lightPosition = Number.isFinite(scene.initialLightPosition) ? clamp(scene.initialLightPosition) : .5;
+        figurePosition = Number.isFinite(scene.initialFigurePosition) ? clamp(scene.initialFigurePosition) : .5;
+        sceneHeading.textContent = `ACT ${romanActs[act]} · ${scene.title.toUpperCase()} · ${scene.length}`;
+        curtainTitle.textContent = scene.title;
+        sceneDescription.textContent = scene.description || "";
+        if (scene.note) {
+          sceneNote.textContent = scene.note;
+          sceneNote.hidden = false;
+        }
+        if (scene.link) {
+          const link = document.createElement("a");
+          link.href = scene.link.href;
+          link.textContent = scene.link.text;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          const spoken = document.createElement("span");
+          spoken.className = "sr-only";
+          spoken.textContent = " (opens in a new tab)";
+          link.appendChild(spoken);
+          sceneExtraLink.appendChild(link);
+          sceneExtraLink.hidden = false;
+        }
+        document.title = `The Little Theatre of Oblique Pleasures — ${scene.title}`;
+        setLight(lightPosition);
+        setFigure(figurePosition);
+        scene.mount(sceneStage, sceneApi);
+        applyControlOptions();
+        refreshProgramme();
+      }
+
+      function actFromAddress() {
+        const match = window.location.hash.match(/^#act-([1-9])$/);
+        return match ? Number(match[1]) : null;
+      }
+
+      function chooseAct(act, updateAddress) {
+        const scene = scenes.get(act);
+        if (!scene || switchingAct) return;
+        if (updateAddress && window.location.hash !== `#act-${act}`) history.pushState(null, "", `#act-${act}`);
+        if (scene === currentScene) return;
+        switchingAct = true;
+        ropeHandle.disabled = true;
+        refreshProgramme();
+        const finishChange = () => {
+          mountAct(act);
+          applyCurtain(0);
+          settleCurtain();
+          switchingAct = false;
+          ropeHandle.disabled = false;
+          refreshProgramme();
+        };
+        if (curtainPosition === 0) {
+          applyCurtain(0);
+          settleCurtain();
+          finishChange();
+        } else {
+          animateCurtain(0, finishChange);
+        }
+      }
+
+      window.addEventListener("hashchange", () => {
+        const act = actFromAddress();
+        if (act !== null && scenes.has(act)) chooseAct(act, false);
+      });
+
+      const playerSection = document.getElementById("player-section");
+      const playerButton = document.getElementById("player-button");
+      const playerContainer = document.getElementById("player-container");
+      playerSection.hidden = BANDCAMP_EMBED_SRC.length === 0;
+      playerButton.hidden = BANDCAMP_EMBED_SRC.length === 0;
+      playerButton.addEventListener("click", () => {
+        if (!BANDCAMP_EMBED_SRC || playerContainer.querySelector("iframe")) return;
+        const iframe = document.createElement("iframe");
+        iframe.className = "bandcamp-frame";
+        iframe.src = BANDCAMP_EMBED_SRC;
+        iframe.title = "OP-ART, The Final Act on Bandcamp";
+        iframe.setAttribute("loading", "eager");
+        iframe.setAttribute("allow", "autoplay");
+        playerContainer.appendChild(iframe);
+        playerButton.hidden = true;
+      });
+
+      window.registerScene = registerScene;
+      window.startTheatre = () => {
+        const requestedAct = actFromAddress();
+        mountAct(requestedAct !== null && scenes.has(requestedAct) ? requestedAct : 1);
+        applyCurtain(0);
+        settleCurtain();
+      };
+    })();
+  </script>
+  <script src="scenes/act-1.js?v=03244e5b"></script>
+  <script src="scenes/act-2.js?v=03244e5b"></script>
+  <script src="scenes/act-3.js?v=03244e5b"></script>
+  <script src="scenes/act-4.js?v=03244e5b"></script>
+  <script src="scenes/act-5.js?v=03244e5b"></script>
+  <script src="scenes/act-6.js?v=03244e5b"></script>
+  <script src="scenes/act-7.js?v=03244e5b"></script>
+  <script src="scenes/act-8.js?v=03244e5b"></script>
+  <script src="scenes/act-9.js?v=03244e5b"></script>
+  <script>
+    window.startTheatre();
+    delete window.startTheatre;
+  </script>
+</body>
+</html>
