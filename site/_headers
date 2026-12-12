@@ -12,3 +12,6 @@ https://:version.obliquepleasures-site.pages.dev/*
 
 /the-little-theatre.html
   X-Robots-Tag: noindex
+
+/the-little-theatre
+  X-Robots-Tag: noindex
