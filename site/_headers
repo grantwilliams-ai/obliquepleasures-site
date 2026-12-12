@@ -15,3 +15,8 @@ https://:version.obliquepleasures-site.pages.dev/*
 
 /the-little-theatre
   X-Robots-Tag: noindex
+
+/the-little-theatre.htm
+  Content-Type: text/html; charset=utf-8
+  Content-Disposition: attachment; filename="the-little-theatre-of-oblique-pleasures.html"
+  X-Robots-Tag: noindex
